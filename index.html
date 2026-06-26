@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>the love of my life</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+  <video id="bgVideo" class="bg-video" muted loop playsinline preload="metadata">
+    <source src="assets/bg/love.mp4" type="video/mp4">
+    <!-- Add a poster image if desired -->
+  </video>
+  <div class="dashboard-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay" tabindex="-1"></div>
+    <aside class="dashboard-sidebar">
+      <button id="sidebarClose" class="sidebar-close" aria-label="Close navigation">✕ Close</button>
+      <h2 class="sidebar-title">I love You meri satya jii</h2>
+      <nav class="dashboard-nav" aria-label="Dashboard navigation">
+        <a href="#hero">Overview</a>
+        <a href="#wheel">Next Adventure</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#videos">Videos</a>
+        <a href="#messages">What I love</a>
+      </nav>
+      <div class="sidebar-note">A clean dashboard for memories, videos, anniversary love, and daily romance.</div>
+    </aside>
+
+    <main class="dashboard-content container">
+      <div class="site-header">
+        <div class="brand">
+          <h1 class="site-title">The Love Of My Life</h1>
+          <p class="pet-name">satyaaa jaaan</p>
+        </div>
+      </div>
+      <div class="content-header">
+        <button id="menuToggle" class="menu-toggle" aria-label="Open navigation">☰ Menu</button>
+      </div>
+      <section id="hero" class="hero">
+        <div class="hero-decor" aria-hidden="true">
+          <div id="hearts" class="hearts"></div>
+        </div>
+        <div class="hero-text">
+          <h2 class="fade-in-up">For my dearest</h2>
+          <p class="lead"><span id="typed"></span></p>
+          <div class="time-counter" aria-label="Time together counter">
+            <h3>Time Together</h3>
+            <div class="counter-grid">
+              <div class="counter-card">
+                <div class="counter-value" id="yearsCount">0</div>
+                <div class="counter-label">Years</div>
+              </div>
+              <div class="counter-card">
+                <div class="counter-value" id="monthsCount">0</div>
+                <div class="counter-label">Months</div>
+              </div>
+              <div class="counter-card">
+                <div class="counter-value" id="daysCount">0</div>
+                <div class="counter-label">Days</div>
+              </div>
+              <div class="counter-card">
+                <div class="counter-value" id="hoursCount">0</div>
+                <div class="counter-label">Hours</div>
+              </div>
+              <div class="counter-card">
+                <div class="counter-value" id="minutesCount">0</div>
+                <div class="counter-label">Minutes</div>
+              </div>
+              <div class="counter-card">
+                <div class="counter-value" id="secondsCount">0</div>
+                <div class="counter-label">Seconds</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="bgToggle" class="music-btn" title="Toggle background video">Toggle Background</button>
+        </div>
+      </section>
+
+      <section class="dashboard-overview">
+        <div class="overview-card">
+          <div class="overview-value">5</div>
+          <div class="overview-label">Years Together</div>
+        </div>
+        <div class="overview-card">
+          <div class="overview-value" id="photosCount">0</div>
+          <div class="overview-label">Photos</div>
+        </div>
+        <div class="overview-card">
+          <div class="overview-value" id="videosCount">0</div>
+          <div class="overview-label">Videos</div>
+        </div>
+        <div class="overview-card">
+          <div class="overview-value" id="notesCount">0</div>
+          <div class="overview-label">Love Lines</div>
+        </div>
+      </section>
+
+      <section id="gallery" class="gallery">
+      <h3>Photos</h3>
+      <div class="manage-row" style="margin-bottom:.6rem">
+        <label class="btn-upload">Add Photo<input id="photoInput" type="file" accept="image/*" hidden></label>
+        <input id="photoQuote" placeholder="Optional caption/quote for this photo" />
+      </div>
+      <div id="photosGrid" class="grid"></div>
+    </section>
+
+    <section id="videos" class="gallery">
+      <h3>Videos</h3>
+      <div class="manage-row" style="margin-bottom:.6rem">
+        <label class="btn-upload">Add Video<input id="videoInput" type="file" accept="video/*" hidden></label>
+        <input id="videoQuote" placeholder="Optional caption/quote for this video" />
+        <button id="exportBtn" class="music-btn" style="margin-left:.8rem">Export Uploaded Files</button>
+      </div>
+      <div id="videosGrid" class="grid"></div>
+    </section>
+
+    <section id="messages" class="messages love-columns">
+      <h3>What I love about you</h3>
+      <div id="notes" class="note-columns"></div>
+    </section>
+
+      <section id="wheel" class="gallery wheel-section">
+        <h3>Next Time We Meet</h3>
+        <div class="wheel-grid">
+          <div class="wheel-frame">
+            <div id="adventureWheel" class="wheel">
+              <div class="wheel-labels"></div>
+            </div>
+
+            <div id="wheelResult" class="wheel-result">Spin to decide your next adventure</div>
+          </div>
+          <button id="spinWheelBtn" class="music-btn">Spin for Our Next Adventure</button>
+        </div>
+      </section>
+
+      <section id="compatibility" class="gallery compatibility-section">
+        <h3>Compatibility Calculator</h3>
+        <div class="compat-grid">
+          <div class="compat-inputs">
+            <input id="nameOne" type="text" placeholder="Your name" />
+            <input id="nameTwo" type="text" placeholder="Partner's name" />
+            <button id="calcCompatibilityBtn" class="music-btn">Check Compatibility</button>
+          </div>
+          <div id="compatibilityResult" class="compat-result">Enter two names to see your love score.</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-copy">
+      <h2>Distance Means Nothing</h2>
+      <p>When someone means everything - I miss you every single day</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
