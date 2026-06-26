@@ -8,8 +8,29 @@ document.addEventListener('DOMContentLoaded',()=>{
   const bgToggle = document.getElementById('bgToggle');
   const menuToggle = document.getElementById('menuToggle');
   const sidebarOverlay = document.getElementById('sidebarOverlay');
-
   
+  // Enhanced background video handling for mobile and desktop
+  if(bgVideo){
+    const attemptPlay = async ()=>{
+      try{
+        // Ensure video is unmuted for autoplay on desktop, keep muted for mobile
+        await bgVideo.play();
+        console.log('Background video playing');
+      }catch(e){
+        console.log('Video autoplay prevented:', e.message);
+        // Set fallback gradient background
+        bgVideo.style.background='linear-gradient(135deg,#fff0f6 0%,#ffe9f2 50%,#fff0f6 100%)';
+      }
+    }
+    
+    // Try autoplay on page load
+    attemptPlay();
+    
+    // Re-attempt on first user interaction
+    document.addEventListener('click', ()=>{
+      if(bgVideo.paused) attemptPlay();
+    }, {once:true});
+  }
 
   // Background video toggle handling
   if(bgToggle && bgVideo){
