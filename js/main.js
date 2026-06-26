@@ -214,7 +214,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     dbPhotos.forEach((entry)=>{
       const wrapper=document.createElement('div');wrapper.className='photo-card';
       const img=document.createElement('img');img.src=URL.createObjectURL(entry.blob);img.alt=entry.filename;img.addEventListener('click',()=>openModal(img.src));
-      const overlay=document.createElement('div');overlay.className='overlay';const quote=document.createElement('div');quote.className='quote';quote.textContent=entry.quote||'';overlay.appendChild(quote);
+      const overlay=document.createElement('div');overlay.className='overlay';
+      const badge=document.createElement('div');badge.className='media-badge uploaded-badge';badge.textContent='Uploaded';
+      const quote=document.createElement('div');quote.className='quote';quote.textContent=entry.quote||'';overlay.appendChild(badge);overlay.appendChild(quote);
       const del=document.createElement('button');del.className='delete-btn';del.title='Delete photo';del.innerHTML='🗑';
       del.addEventListener('click',async (e)=>{e.stopPropagation(); if(!confirm('Delete this uploaded photo?')) return; lastDeleted={kind:'photos',filename:entry.filename,blob:entry.blob,quote:entry.quote}; await deleteFileFromDB('photos',entry.filename); renderUploaded(); showUndoToast(); });
       wrapper.appendChild(img);wrapper.appendChild(overlay);wrapper.appendChild(del);photosGrid.appendChild(wrapper);
@@ -240,7 +242,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     dbVideos.forEach(v=>{
       const wrapper=document.createElement('div');wrapper.className='media-card';
       const video=document.createElement('video');video.src=URL.createObjectURL(v.blob);video.controls=true;video.playsInline=true;video.preload='metadata';
-      const overlay=document.createElement('div');overlay.className='overlay';const quote=document.createElement('div');quote.className='quote';quote.textContent=v.quote||'';overlay.appendChild(quote);
+      const overlay=document.createElement('div');overlay.className='overlay';
+      const badge=document.createElement('div');badge.className='media-badge uploaded-badge';badge.textContent='Uploaded';
+      const quote=document.createElement('div');quote.className='quote';quote.textContent=v.quote||'';overlay.appendChild(badge);overlay.appendChild(quote);
       const expand=document.createElement('button');expand.className='expand-btn';expand.title='Open video';expand.innerHTML='⤢';
       expand.addEventListener('click',(e)=>{e.stopPropagation(); openModal(video.src,'video');});
       const del=document.createElement('button');del.className='delete-btn';del.title='Delete video';del.innerHTML='🗑';
@@ -262,7 +266,8 @@ document.addEventListener('DOMContentLoaded',()=>{
       del.addEventListener('click',async (e)=>{e.stopPropagation(); if(!confirm('Remove this video from the site? You can undo.')) return; addRemoved('videos',filename); lastDeleted={kind:'static_videos',filename,blob:null,quote:q}; renderUploaded(); showUndoToast(); });
       overlay.appendChild(quote); wrapper.appendChild(video); wrapper.appendChild(overlay); wrapper.appendChild(expand); wrapper.appendChild(del); videosGrid.appendChild(wrapper);
     });
-    // ensure observer sees new items
+
+    updateOverviewCounts();
     observeGridItems(document);
   }
 

@@ -141,6 +141,8 @@ body.sidebar-open .menu-toggle{background:rgba(255,110,161,0.18)}
 .photo-card .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:linear-gradient(180deg, rgba(0,0,0,0.0) 30%, rgba(0,0,0,0.45) 100%);color:#fff;opacity:0;transform:translateY(8px);transition:opacity .28s ease, transform .28s ease;pointer-events:none}
 .photo-card:hover .overlay{opacity:1;transform:none}
 .overlay .quote{display:block;max-width:92%;font-size:0.98rem;line-height:1.2;text-align:center;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);box-shadow:0 8px 20px rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.04);pointer-events:none}
+.media-badge{position:absolute;top:10px;left:10px;padding:.35rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff;background:rgba(255,110,161,0.95);box-shadow:0 8px 18px rgba(255,110,161,0.2);z-index:2}
+.uploaded-badge{background:linear-gradient(135deg,#ff6ea1,#ff9ac4)}
 .overlay .quote.heart:before{content:'♥';margin-right:6px;color:var(--accent)}
 
 /* subtle scale-in for the quote card */
